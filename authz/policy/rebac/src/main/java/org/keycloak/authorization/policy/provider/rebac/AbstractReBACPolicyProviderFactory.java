@@ -128,8 +128,13 @@ public abstract class AbstractReBACPolicyProviderFactory
 
     @Override
     public void init(Config.Scope config) {
-        this.client = createClient(config);
-        this.provider = new AbstractReBACPolicyProvider(client, this::toRepresentation);
+        try {
+            this.client = createClient(config);
+            this.provider = new AbstractReBACPolicyProvider(client, this::toRepresentation);
+        } catch (Exception e) {
+            // Client creation may fail if the backend is not configured.
+            // The provider will remain null and create() will return a no-op provider.
+        }
     }
 
     @Override
