@@ -173,6 +173,8 @@ public class Profile {
 
         RESOURCE_INDICATORS("Resource Indicators for OAuth 2.0", Type.EXPERIMENTAL),
 
+        REBAC_POLICY("Relationship-Based Access Control Policy Provider", Type.EXPERIMENTAL),
+
         IDENTITY_BROKERING_API_V1("Identity Brokering API V1", Type.DEFAULT, 1),
         IDENTITY_BROKERING_API_V2("Identity Brokering API V2", Type.PREVIEW, 2);
 

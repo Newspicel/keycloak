@@ -34,6 +34,7 @@ import { Group, GroupValue } from "./Group";
 import { JavaScript } from "./JavaScript";
 import { LogicSelector } from "./LogicSelector";
 import { NameDescription } from "./NameDescription";
+import { ReBAC } from "./ReBAC";
 import { Regex } from "./Regex";
 import { Role } from "./Role";
 import { Time } from "./Time";
@@ -59,6 +60,8 @@ const COMPONENTS: {
   role: Role,
   time: Time,
   js: JavaScript,
+  "rebac-openfga": ReBAC,
+  "rebac-spicedb": ReBAC,
 } as const;
 
 export const isValidComponentType = (value: string) => value in COMPONENTS;

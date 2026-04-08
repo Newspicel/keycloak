@@ -1,0 +1,106 @@
+[[_policy_rebac]]
+= ReBAC policy
+
+You can use this type of policy to delegate authorization decisions to an external Zanzibar-style Relationship-Based Access Control (ReBAC) system such as OpenFGA or SpiceDB.
+
+ReBAC policies check whether a specific relationship exists between a subject and an object in the external authorization graph. If the relationship exists, the policy grants access. If the relationship does not exist or the ReBAC backend is unreachable, the policy denies access (fail-closed).
+
+NOTE: This is an *experimental* feature. To enable it, start {project_name} with `--features=rebac-policy`.
+
+Two backend implementations are available:
+
+* *ReBAC (OpenFGA)* - Connects to an OpenFGA server via HTTP using the official OpenFGA Java SDK.
+* *ReBAC (SpiceDB)* - Connects to a SpiceDB server via gRPC using the Authzed Java client.
+
+To create a new ReBAC policy, select *ReBAC (OpenFGA)* or *ReBAC (SpiceDB)* from the policy type list.
+
+== Configuration
+
+* *Name*
++
+A human-readable and unique string describing the policy. A best practice is to use names that are closely related to your business and security requirements, so you can identify them more easily.
++
+* *Description*
++
+A string containing details about this policy.
++
+* *Object Type*
++
+The type of the target resource in the ReBAC graph (for example, `document`, `folder`). Supports expression placeholders.
++
+* *Object ID*
++
+The identifier of the target resource in the ReBAC graph. Supports expression placeholders.
++
+* *Relation*
++
+The relationship or permission to check (for example, `viewer`, `editor`, `owner`).
++
+* *Subject Type*
++
+The type of the requesting entity (for example, `user`, `group`). Supports expression placeholders.
++
+* *Subject ID*
++
+The identifier of the requesting entity. Supports expression placeholders.
++
+* *Subject Relation*
++
+Optional. Used for subject sets (for example, `member` for `group:eng#member`). Leave empty if not using subject sets.
++
+* *Logic*
++
+The logic of this policy to apply after the other conditions have been evaluated.
+
+== Expression placeholders
+
+Fields support the following expression placeholders that are resolved at evaluation time:
+
+|===
+|Placeholder |Resolves to
+
+|`\{resource.id}`
+|The ID of the resource being accessed
+
+|`\{resource.type}`
+|The type of the resource being accessed
+
+|`\{resource.name}`
+|The name of the resource being accessed
+
+|`\{identity.id}`
+|The ID of the identity requesting access
+|===
+
+For example, setting *Object Type* to `\{resource.type}`, *Object ID* to `\{resource.id}`, *Subject Type* to `user`, and *Subject ID* to `\{identity.id}` creates a dynamic policy that checks the ReBAC graph for each authorization request.
+
+== Backend configuration
+
+=== OpenFGA
+
+Configure the OpenFGA backend using {project_name} SPI configuration:
+
+[source]
+----
+--spi-policy-rebac-openfga-api-url=http://openfga:8080
+--spi-policy-rebac-openfga-store-id=<store-id>
+--spi-policy-rebac-openfga-authorization-model-id=<model-id>
+--spi-policy-rebac-openfga-api-token=<token>
+----
+
+=== SpiceDB
+
+Configure the SpiceDB backend using {project_name} SPI configuration:
+
+[source]
+----
+--spi-policy-rebac-spicedb-target=spicedb:50051
+--spi-policy-rebac-spicedb-token=<preshared-key>
+--spi-policy-rebac-spicedb-tls-enabled=true
+--spi-policy-rebac-spicedb-tls-cert-path=/path/to/cert.pem
+--spi-policy-rebac-spicedb-deadline-ms=5000
+----
+
+[role="_additional-resources"]
+.Additional resources
+* <<_policy_logic, Positive and negative logic>>

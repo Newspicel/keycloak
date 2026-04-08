@@ -19,6 +19,9 @@
 
     <modules>
         <module>common</module>
+        <module>rebac</module>
+        <module>rebac-openfga</module>
+        <module>rebac-spicedb</module>
     </modules>
 
 </project>

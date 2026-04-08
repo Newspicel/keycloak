@@ -46,6 +46,8 @@ include::topics/policy-client-scope-policy-required-client-scope.adoc[leveloffse
 
 include::topics/policy-regex-policy.adoc[leveloffset=+2]
 
+include::topics/policy-rebac-policy.adoc[leveloffset=+2]
+
 include::topics/policy-logic.adoc[leveloffset=+2]
 
 include::topics/policy-evaluation-api.adoc[leveloffset=+2]
